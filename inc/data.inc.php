@@ -3,8 +3,8 @@ $leftMenu = [
     ['link' => 'Домой', 'href' => 'index.php'],
     ['link' => 'О нас', 'href' => 'index.php?id=about'],
     ['link' => 'Контакты', 'href' => 'index.php?id=contact'],
-    ['link' => 'Таблица умножения', 'href' => 'index.php?id=table'],
-    ['link' => 'Калькулятор', 'href' => 'index.php?id=calc'],
+    ['link' => 'Информация', 'href' => 'index.php?id=info'],
+    ['link' => 'Гостевая книга', 'href' => 'index.php?id=gbook'],
     ['link' => 'Журнал посещений', 'href' => 'index.php?id=log'],
 ];
 
@@ -18,7 +18,3 @@ if ($hour >= 0 && $hour < 6) {
 } else {
     $welcome = 'Добрый вечер';
 }
-
-$day = date('d');
-$mon = date('m');
-$year = date('Y');

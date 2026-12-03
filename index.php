@@ -5,7 +5,6 @@ include 'inc/cookie.inc.php';
 define('PATH_LOG', 'path.log');
 include 'inc/log.inc.php';
 
-include 'inc/lib.inc.php';
 include 'inc/data.inc.php';
 
 // Инициализация заголовков страницы
@@ -22,30 +21,37 @@ switch ($id) {
         $title = 'Контакты';
         $header = 'Обратная связь';
         break;
-    case 'table':
-        $title = 'Таблица умножения';
-        $header = 'Таблица умножения';
+    case 'info':
+        $title = 'Информация';
+        $header = 'Информация';
         break;
-    case 'calc':
-        $title = 'Онлайн-калькулятор';
-        $header = 'Калькулятор';
+    case 'gbook':
+        $title = 'Гостевая книга';
+        $header = 'Гостевая книга';
         break;
     case 'log':
         $title = 'Журнал посещений';
         $header = 'Журнал посещений';
         break;
 }
+
+$foundCss = glob('{,css/,styles/}style.css', GLOB_BRACE);
+$cssPath = $foundCss[0] ?? 'style.css';
+
+$foundLogos = glob('{,images/,img/}logo2.*', GLOB_BRACE);
+$logoPath = $foundLogos[0] ?? 'logo2.gif';
 ?>
 <!DOCTYPE html>
 <html>
 <head>
     <title><?= $title ?></title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="<?= $cssPath ?>" />
 </head>
 <body>
     <div id="header">
-        <?php include 'inc/top.inc.php'; ?>
+        <img src="<?= $logoPath ?>" alt="Логотип" class="logo" />
+        <span class="slogan">обо всем сразу</span>
     </div>
 
     <div id="content">
@@ -68,11 +74,11 @@ switch ($id) {
             case 'contact':
                 include 'inc/contact.inc.php';
                 break;
-            case 'table':
-                include 'inc/table.inc.php';
+            case 'info':
+                include 'inc/info.inc.php';
                 break;
-            case 'calc':
-                include 'inc/calc.inc.php';
+            case 'gbook':
+                include 'inc/gbook.inc.php';
                 break;
             case 'log':
                 include 'inc/view-log.inc.php';
@@ -88,7 +94,7 @@ switch ($id) {
     </div>
 
     <div id="footer">
-        <?php include 'inc/bottom.inc.php'; ?>
+        &copy; Супер Мега Веб-мастер, 2000 &ndash; <?= date('Y') ?>
     </div>
 </body>
 </html>
